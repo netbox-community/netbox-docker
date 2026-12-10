@@ -63,7 +63,8 @@ you can also set the `SUPERUSER_*` variables in your `docker-compose.override.ym
 
 ## Container Image Tags
 
-New container images are built and published automatically every ~24h.
+New container images are built and published when NetBox publishes a release
+(via `repository_dispatch`), with a daily schedule as a fallback.
 
 > We recommend to use either the `vX.Y.Z-a.b.c` tags or the `vX.Y-a.b.c` tags in production!
 
