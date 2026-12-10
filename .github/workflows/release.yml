@@ -5,6 +5,9 @@ on:
   release:
     types:
       - published
+  repository_dispatch:
+    types:
+      - netbox-release
   schedule:
     - cron: "45 5 * * *"
   workflow_dispatch:
