@@ -5,6 +5,7 @@
 ####
 
 import re
+import sys
 from collections.abc import Callable
 from os import environ
 from os.path import abspath, dirname, join
@@ -92,6 +93,11 @@ DATABASES = {
 if DATABASES['default']['OPTIONS']['pool'] and DATABASES['default']['CONN_MAX_AGE'] != 0:
     print('⚠️ DB_POOL is enabled, forcing DB_CONN_MAX_AGE to 0.')
     DATABASES['default']['CONN_MAX_AGE'] = 0
+
+# The RQ worker forks a process for each job. These processes would share the connections of a pool opened by the
+# parent process, which breaks them (e.g. with TLS). Therefore the worker never uses the pool.
+if sys.argv[1:2] == ['rqworker']:
+    DATABASES['default']['OPTIONS']['pool'] = False
 
 # Redis database settings. Redis is used for caching and for queuing background tasks such as webhook events. A separate
 # configuration exists for each. Full connection details are required in both sections, and it is strongly recommended
