@@ -21,9 +21,26 @@ services:
       # SOCIAL_AUTH_OKTA_OPENIDCONNECT_KEY: "your_okta_client_id"
       # SOCIAL_AUTH_OKTA_OPENIDCONNECT_API_URL: "https://your-domain.okta.com"
       # SOCIAL_AUTH_GOOGLE_OAUTH2_KEY: "your_google_client_id"
+    # If you want to automatically start containers after reboot, add `restart: unless-stopped` to each service.
+    # restart: unless-stopped
+    # If you use custom env files, also pass them to netbox-worker below:
+    # env_file: env/dev-netbox.env
     # secrets:
       # - okta_openidconnect_secret
       # - google_oauth2_secret
+
+  # netbox-worker:
+    # restart: unless-stopped
+    # env_file: env/dev-netbox.env
+  # postgres:
+    # restart: unless-stopped
+    # env_file: env/dev-postgres.env
+  # redis:
+    # restart: unless-stopped
+    # env_file: env/dev-redis.env
+  # redis-cache:
+    # restart: unless-stopped
+    # env_file: env/dev-redis-cache.env
 
 # Uncomment to use Docker secrets for SSO credentials
 # secrets:
