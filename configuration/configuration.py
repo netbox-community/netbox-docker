@@ -84,6 +84,9 @@ DATABASES = {
             'pool': _environ_get_and_map('DB_POOL', 'True', _AS_BOOL),
         },
         'CONN_MAX_AGE': _environ_get_and_map('DB_CONN_MAX_AGE', '0', _AS_INT),
+        # Validate a connection before handing it out, so NetBox survives a database restart
+        'CONN_HEALTH_CHECKS': _environ_get_and_map('CONN_HEALTH_CHECKS', 'False', _AS_BOOL)
+        or _environ_get_and_map('DB_POOL', 'True', _AS_BOOL),
         'DISABLE_SERVER_SIDE_CURSORS': _environ_get_and_map('DB_DISABLE_SERVER_SIDE_CURSORS', 'False', _AS_BOOL),
         # Disable the use of server-side cursors transaction pooling
     }
